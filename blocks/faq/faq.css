@@ -1,0 +1,75 @@
+.faq {
+  --faq-text: rgb(15, 26, 20);
+  --faq-answer-color: rgb(61, 79, 69);
+  --faq-border: rgb(221, 216, 207);
+  --faq-padding: 64px 0;
+  --faq-gap: 12px;
+
+  max-width: 768px;
+  margin: 0 auto;
+  padding: var(--faq-padding);
+  color: var(--faq-text);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.faq > div:first-child {
+  margin-bottom: 32px;
+}
+
+.faq > div:first-child h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0;
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+}
+
+.faq > div:not(:first-child) {
+  border: 1px solid var(--faq-border);
+  margin-bottom: var(--faq-gap);
+  cursor: pointer;
+}
+
+.faq > div:not(:first-child) > div:first-child {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faq > div:not(:first-child) > div:first-child p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.faq > div:not(:first-child) > div:first-child::after {
+  content: '+';
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.faq > div:not(:first-child) > div:last-child {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 24px;
+}
+
+.faq > div:not(:first-child) > div:last-child p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--faq-answer-color);
+  line-height: 1.6;
+}
+
+.faq > div:not(:first-child).open > div:first-child::after {
+  content: '\2212';
+}
+
+.faq > div:not(:first-child).open > div:last-child {
+  max-height: 300px;
+  padding: 0 24px 16px;
+}

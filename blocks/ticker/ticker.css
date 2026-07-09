@@ -1,0 +1,53 @@
+/* Ticker block – horizontally scrolling keyword strip */
+.ticker-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+main > .section.ticker-container {
+  margin: 0;
+}
+
+.ticker {
+  --ticker-text-color: var(--text-color, rgb(15, 26, 20));
+  --ticker-sep-color: var(--accent-color, #e8651a);
+  --ticker-font-size: 32px;
+  --ticker-sep-size: 24px;
+  --ticker-padding: 16px 0;
+  --ticker-gap: 32px;
+
+  overflow: hidden;
+  padding: var(--ticker-padding);
+}
+
+.ticker .ticker-track {
+  display: flex;
+  align-items: center;
+  gap: var(--ticker-gap);
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.ticker .ticker-track span {
+  font-size: var(--ticker-font-size);
+  font-weight: 700;
+  font-family: var(--heading-font-family, "Syncopate", sans-serif);
+  color: var(--ticker-text-color);
+  flex-shrink: 0;
+}
+
+.ticker .ticker-track .ticker-sep {
+  font-size: var(--ticker-sep-size);
+  color: var(--ticker-sep-color);
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,115 @@
+.activity-tabs {
+  --tab-active-color: #e8651a;
+  --card-radius: 20px;
+  --tag-bg: #e8651a;
+  --tag-color: #fff;
+  --desc-color: #7a8a80;
+}
+
+/* Tab menu */
+.activity-tabs .activity-tabs-menu {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.activity-tabs .activity-tabs-menu button {
+  background: none;
+  border: none;
+  border-bottom: 4px solid transparent;
+  padding: 8px 32px 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--heading-font-family, sans-serif);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.activity-tabs .activity-tabs-menu button.is-active {
+  border-bottom-color: var(--tab-active-color);
+}
+
+.activity-tabs .activity-tabs-menu button:hover {
+  border-bottom-color: var(--tab-active-color);
+}
+
+/* Panes */
+.activity-tabs .activity-tabs-pane {
+  display: none;
+}
+
+.activity-tabs .activity-tabs-pane.is-active {
+  display: block;
+}
+
+/* Card grid */
+.activity-tabs .activity-tabs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (width >= 600px) {
+  .activity-tabs .activity-tabs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Cards */
+.activity-tabs .activity-tabs-card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.activity-tabs .activity-tabs-card-image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.activity-tabs .activity-tabs-card-image img,
+.activity-tabs .activity-tabs-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.activity-tabs .activity-tabs-card-image img {
+  object-fit: cover;
+}
+
+/* Card body */
+.activity-tabs .activity-tabs-card-body {
+  padding: 24px 16px;
+}
+
+.activity-tabs .activity-tabs-tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--tag-color);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 8px 3px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.activity-tabs .activity-tabs-card-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--heading-font-family, sans-serif);
+  margin: 8px 0 4px;
+  color: var(--text-color);
+}
+
+.activity-tabs .activity-tabs-desc {
+  font-size: 14px;
+  color: var(--desc-color);
+  margin: 4px 0 0;
+}

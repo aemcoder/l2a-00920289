@@ -1,37 +1,143 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+.hero {
+  --hero-accent: #e8622c;
+  --hero-overlay: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.75) 0,
+    rgba(0, 0, 0, 0.45) 40%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+
+  position: relative;
+  min-height: 585px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
 }
 
-.hero {
+/* Full-bleed override for the EDS section wrapper */
+.hero-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* The single authored row spans the whole block */
+.hero > div {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  width: 100%;
+}
+
+/* Background image cell */
+.hero .hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+.hero .hero-bg picture,
+.hero .hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark gradient overlay for legibility */
+.hero .hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+/* Foreground content */
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 64px 24px;
+  text-align: left;
+}
+
+/* Orange pill badge */
+.hero .hero-badge {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 5px 12px 3px;
+  border-radius: 9999px;
+  background: var(--hero-accent);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  margin: 0 0 20px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #fff;
 }
 
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+.hero .hero-content p {
+  margin: 0 0 20px;
+  max-width: 608px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20px;
+  line-height: 1.6;
 }
 
-.hero img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+/* Button group */
+.hero .hero-content .button-wrapper {
+  display: inline-block;
+  margin: 12px 12px 0 0;
+}
+
+/* Primary (solid orange) — authored with <strong> */
+main .hero .hero-content a.button:any-link {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main .hero .hero-content a.button.primary:any-link {
+  background: var(--hero-accent);
+  border: 2px solid var(--hero-accent);
+  color: var(--dark-color, #0f1a14);
+}
+
+main .hero .hero-content a.button.primary:hover,
+main .hero .hero-content a.button.primary:focus-visible {
+  background: #d1571f;
+  border-color: #d1571f;
+  color: #fff;
+}
+
+/* Secondary (outlined ghost) — authored with <em> */
+main .hero .hero-content a.button.secondary:any-link {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+main .hero .hero-content a.button.secondary:hover,
+main .hero .hero-content a.button.secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+  color: #fff;
 }
 
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  .hero .hero-content {
+    padding: 64px 32px;
   }
 }

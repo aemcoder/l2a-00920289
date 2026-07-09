@@ -1,3 +1,4 @@
+@import url('brand.css');
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -12,16 +13,17 @@
 
 :root {
   /* colors */
-  --background-color: white;
+  --background-color: rgb(255, 255, 255);
   --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --dark-color: rgb(15, 26, 20);
+  --text-color: rgb(15, 26, 20);
+  --link-color: rgb(15, 26, 20);
+  --link-hover-color: #e8622c;
+  --accent-color: #e8622c;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --heading-font-family: "Syncopate", "Inter", sans-serif;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -37,7 +39,15 @@
   --heading-font-size-xs: 22px;
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 75px;
+}
+
+/* EDS button reset — treat links as inline text unless a block opts in */
+main .button-container { display: inline; }
+main a.button:any-link {
+  background: none; border: none; border-radius: 0;
+  color: var(--link-color); font-size: inherit; font-weight: inherit;
+  padding: 0; margin: 0; text-decoration: underline; white-space: normal;
 }
 
 /* fallback fonts */

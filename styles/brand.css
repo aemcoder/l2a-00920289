@@ -1,0 +1,14 @@
+:root {
+  --heading-font-family: "Syncopate", "Inter", sans-serif;
+  --body-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --background-color: rgb(255, 255, 255);
+  --text-color: rgb(15, 26, 20);
+  --link-color: rgb(15, 26, 20);
+  --link-hover-color: #e8622c;
+  --accent-color: #e8622c;
+  --dark-color: rgb(15, 26, 20);
+  --section-padding: 64px;
+  --nav-height: 75px;
+}
+
+html, body { overflow: auto !important; }
